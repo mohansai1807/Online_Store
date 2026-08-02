@@ -70,12 +70,6 @@ Online_Store/
 git clone https://github.com/mohansai1807/Online_Store.git
 ```
 
-### Navigate to Project
-
-```bash
-cd Online_Store
-```
-
 ### Install Backend Dependencies
 
 ```
