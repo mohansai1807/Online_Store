@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <%- include('partials/header') %>
+
+    <main class="page">
+      <div class="container account-shell">
+        <% if (flash) { %>
+          <div class="flash <%= flash.type %>"><%= flash.message %></div>
+        <% } %>
+
+        <section class="account-hero card">
+          <div>
+            <p class="eyebrow">Member access</p>
+            <h1>Welcome back</h1>
+            <p>Sign in to manage your orders or create a new account to shop faster.</p>
+          </div>
+          <div class="tabs">
+            <button class="tab-btn active" data-target="login">Login</button>
+            <button class="tab-btn" data-target="signup">Sign Up</button>
+          </div>
+        </section>
+
+        <section class="panel active" data-panel="login">
+          <form action="/account/login" method="POST" class="card auth-card">
+            <h2>Login to your account</h2>
+            <div class="form-grid">
+              <label>
+                Email address
+                <input name="email" type="email" placeholder="you@example.com" required />
+              </label>
+              <label>
+                Password
+                <input name="password" type="password" placeholder="••••••••" required />
+              </label>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Login</button>
+              <a href="/products">Browse products</a>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" data-panel="signup">
+          <form action="/account/signup" method="POST" class="card auth-card">
+            <h2>Create a new account</h2>
+            <div class="form-grid">
+              <label>
+                Full name
+                <input name="name" placeholder="Jane Doe" required />
+              </label>
+              <label>
+                Email address
+                <input name="email" type="email" placeholder="you@example.com" required />
+              </label>
+              <label>
+                Password
+                <input name="password" type="password" placeholder="••••••••" required />
+              </label>
+              <label>
+                Confirm password
+                <input name="confirmPassword" type="password" placeholder="••••••••" required />
+              </label>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Create Account</button>
+              <a href="/products">Browse products</a>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <%- include('partials/footer') %>
+    <script src="/js/main.js"></script>
+  </body>
+</html>

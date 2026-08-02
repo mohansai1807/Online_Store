@@ -1,0 +1,11 @@
+<header>
+  <div class="container navbar">
+    <a class="brand" href="/">Online Store</a>
+    <nav class="nav-links">
+      <a class="<%= active === 'home' ? 'active' : '' %>" href="/">Home</a>
+      <a class="<%= active === 'products' ? 'active' : '' %>" href="/products">Products</a>
+      <a class="<%= active === 'cart' ? 'active' : '' %>" href="/cart">Cart (<%= cartCount %>)</a>
+      <a class="<%= active === 'account' ? 'active' : '' %>" href="/account"><%= userName ? userName : 'Account' %></a>
+    </nav>
+  </div>
+</header>

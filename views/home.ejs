@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <%- include('partials/header') %>
+
+    <main>
+      <section class="hero-banner">
+        <div class="container hero">
+          <div class="hero-card">
+            <p class="eyebrow">New season collection</p>
+            <h1>Elevate your everyday look with modern essentials.</h1>
+            <p>Discover trendy apparel, smart accessories, and daily comfort pieces curated for your style.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="/products">Shop now</a>
+              <a class="btn btn-secondary" href="/account">Create account</a>
+            </div>
+          </div>
+          <div class="hero-stats card">
+            <div>
+              <h3>24h</h3>
+              <p>Fast dispatch</p>
+            </div>
+            <div>
+              <h3>4.9/5</h3>
+              <p>Customer rating</p>
+            </div>
+            <div>
+              <h3>100+</h3>
+              <p>Trending items</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Featured picks</h2>
+            <a href="/products">See all products →</a>
+          </div>
+          <div class="products-grid grid">
+            <% products.slice(0, 4).forEach((product) => { %>
+              <div class="card product-card">
+                <img class="product-image" src="<%= product.image %>" alt="<%= product.title %>" />
+                <h3><%= product.title %></h3>
+                <p><%= product.description %></p>
+                <div class="row">
+                  <span class="price">$<%= product.price.toFixed(2) %></span>
+                  <a class="btn btn-secondary" href="/products">View</a>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <h2>New arrivals</h2>
+          </div>
+          <div class="products-grid grid">
+            <% products.forEach((product) => { %>
+              <article class="card product-card">
+                <img class="product-image" src="<%= product.image %>" alt="<%= product.title %>" />
+                <h3><%= product.title %></h3>
+                <p><%= product.description %></p>
+                <div class="row">
+                  <span class="price">$<%= product.price.toFixed(2) %></span>
+                  <form action="/cart/add" method="POST">
+                    <input type="hidden" name="productId" value="<%= product.id %>" />
+                    <button class="btn btn-primary" type="submit">Add to Cart</button>
+                  </form>
+                </div>
+              </article>
+            <% }) %>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+    <script src="/js/main.js"></script>
+  </body>
+</html>

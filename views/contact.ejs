@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <%- include('partials/header') %>
+
+    <main class="page">
+      <div class="container">
+        <% if (flash) { %>
+          <div class="flash <%= flash.type %>"><%= flash.message %></div>
+        <% } %>
+        <h1>Contact Sales</h1>
+        <form action="/contact" method="POST" class="card">
+          <div class="form-grid">
+            <label>
+              First name
+              <input name="firstName" placeholder="First name" required />
+            </label>
+            <label>
+              Last name
+              <input name="lastName" placeholder="Last name" required />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              Phone
+              <input name="phone" placeholder="(555) 123-4567" />
+            </label>
+          </div>
+          <label>
+            Message
+            <textarea name="message" placeholder="Tell us how we can help..."></textarea>
+          </label>
+          <div class="switch-row">
+            <input id="agree" name="agreedToPolicies" type="checkbox" />
+            <label for="agree">Agree to policies</label>
+          </div>
+          <button class="btn btn-primary" type="submit">Let's talk</button>
+        </form>
+      </div>
+    </main>
+
+    <%- include('partials/footer') %>
+    <script src="/js/main.js"></script>
+  </body>
+</html>

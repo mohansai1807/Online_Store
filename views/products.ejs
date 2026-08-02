@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <%- include('partials/header') %>
+
+    <main class="page">
+      <div class="container">
+        <% if (flash) { %>
+          <div class="flash <%= flash.type %>"><%= flash.message %></div>
+        <% } %>
+        <h1>Products</h1>
+        <div class="products-grid grid">
+          <% products.forEach((product) => { %>
+            <article class="card">
+              <img class="product-image" src="<%= product.image %>" alt="<%= product.title %>" />
+              <h3><%= product.title %></h3>
+              <p><%= product.description %></p>
+              <p><strong>Rating:</strong> <%= product.rating %>/5</p>
+              <div class="row">
+                <span class="price">$<%= product.price.toFixed(2) %></span>
+                <form action="/cart/add" method="POST">
+                  <input type="hidden" name="productId" value="<%= product.id %>" />
+                  <button class="btn btn-primary" type="submit">Add to Cart</button>
+                </form>
+              </div>
+            </article>
+          <% }) %>
+        </div>
+      </div>
+    </main>
+
+    <%- include('partials/footer') %>
+    <script src="/js/main.js"></script>
+  </body>
+</html>
