@@ -120,7 +120,7 @@ This project helped strengthen my understanding of:
 
 GitHub: https://github.com/mohansai1807
 
-LinkedIn: *(Add your LinkedIn Profile)*
+LinkedIn: www.linkedin.com/in/mohanasai-kadirimangalam-a846612b3
 
 ---
 
